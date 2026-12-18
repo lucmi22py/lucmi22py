@@ -5,7 +5,7 @@ They are licensed differently.
 
 | Files | License |
 |---|---|
-| `readme/build.py`, `readme/make_glyphs.py`, `.github/workflows/` | MIT ([LICENSE](LICENSE)) |
+| `readme/build.py`, `readme/make_glyphs.py`, `readme/README.md`, `.github/workflows/` | MIT ([LICENSE](LICENSE)) |
 | `readme/glyphs.json` | SIL Open Font License 1.1 ([readme/OFL-Geist.txt](readme/OFL-Geist.txt)). Outlines of Geist and Geist Mono, © 2023 Vercel, in collaboration with basement.studio |
 | `readme/profile.json`, `README.md`, `assets/gen/` | Not licensed. These describe me and are not offered for reuse. The letter shapes inside the images come from Geist (OFL) |
 

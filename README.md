@@ -2,9 +2,9 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/gen/hero-dark.svg"><img src="assets/gen/hero-light.svg" width="100%" alt="lucmi22py"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/gen/contributions-dark.svg"><img src="assets/gen/contributions-light.svg" width="100%" alt="Contributions in the last year: 1,038"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/gen/contributions-dark.svg"><img src="assets/gen/contributions-light.svg" width="100%" alt="Contributions in the last year: 1,039"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/gen/languages-dark.svg"><img src="assets/gen/languages-light.svg" width="100%" alt="Languages: Python 54.2%, TypeScript 20.4%, HTML 11.9%, JavaScript 5.1%, Rust 1.9%, Jupyter Notebook 1.8%, Other 4.6%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/gen/languages-dark.svg"><img src="assets/gen/languages-light.svg" width="100%" alt="Languages: Python 54.5%, TypeScript 20.3%, HTML 11.9%, JavaScript 5.0%, Rust 1.9%, Jupyter Notebook 1.8%, Other 4.6%"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/gen/head-projects-dark.svg"><img src="assets/gen/head-projects-light.svg" width="100%" alt="Projects"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/gen/group-ai-agent-tools-dark.svg"><img src="assets/gen/group-ai-agent-tools-light.svg" width="100%" alt="AI agent tools: Tools I build for my own day-to-day work with coding agents. / Desktop GUI for a terminal coding agent (TypeScript) / Always-on local agent, PoC (Python) / Local long-term memory for AI (Python)"></picture>

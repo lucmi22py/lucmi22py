@@ -1,0 +1,44 @@
+name: Rebuild profile README
+
+# readme/build.py で README.md と assets/gen/ を作り直し、変わったときだけコミットする。
+# build.py が途中で止まったときは何も書き換えないので、前回の README がそのまま残る。
+on:
+  schedule:
+    - cron: "17 21 * * *"  # 毎日 6:17（日本時間）
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "readme/**"
+      - ".github/workflows/rebuild.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rebuild-profile-readme
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build README and images
+        run: python3 readme/build.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          # languages の欄で "private": true にしたときだけ要る（Metadata: Read-only の fine-grained token）
+          PROFILE_TOKEN: ${{ secrets.PROFILE_TOKEN }}
+
+      - name: Commit when something changed
+        run: |
+          git add --all README.md assets/gen
+          if git diff --cached --quiet; then
+            echo "変化なし"
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit --quiet -m "chore: rebuild profile README"
+          git push || { git pull --rebase --quiet && git push; }

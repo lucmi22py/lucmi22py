@@ -1,0 +1,57 @@
+{
+  "_使い方": "プロフィール README の設定。直して main に push すると Actions が README.md と assets/gen/ を作り直す。画像の中の字は英語（ASCII）だけ。欄は sections に上から順に並べる。欄の種類と項目は ../README.md（この仕組みの説明）を参照",
+  "user": "lucmi22py",
+  "wordmark": "LUCMI",
+  "palette": "araishu",
+  "sections": [
+    {
+      "type": "hero",
+      "lines": ["Building my own tools for AI agents", "Local LLMs on a home GPU, and shogi"]
+    },
+    {
+      "type": "contributions"
+    },
+    {
+      "type": "languages",
+      "private": true,
+      "top": 6
+    },
+    {
+      "type": "projects",
+      "title": "Projects",
+      "groups": [
+        {
+          "title": "AI agent tools",
+          "desc": "Tools I build for my own day-to-day work with coding agents.",
+          "items": [
+            {"text": "Desktop GUI for a terminal coding agent", "lang": "TypeScript"},
+            {"text": "Always-on local agent, PoC", "lang": "Python"},
+            {"text": "Local long-term memory for AI", "lang": "Python"}
+          ]
+        },
+        {
+          "title": "Local LLM",
+          "desc": "Running and comparing LLM servers on a single home GPU.",
+          "items": [
+            {"text": "vLLM, LM Studio and llama.cpp side by side", "lang": "Python"},
+            {"text": "Metrics and traces for local LLM servers", "lang": "Python"}
+          ]
+        },
+        {
+          "title": "Shogi",
+          "desc": "Analyzing my own game records with USI engines. Building kifu tools since 2022.",
+          "items": [
+            {"text": "Game record analysis CLI", "lang": "Python"}
+          ]
+        }
+      ]
+    },
+    {
+      "type": "oss",
+      "min_stars": 100
+    },
+    {
+      "type": "footer"
+    }
+  ]
+}

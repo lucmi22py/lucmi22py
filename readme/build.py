@@ -445,8 +445,8 @@ def sec_hero(s, data):
 
 
 def sec_contributions(s, data):
-    days = list(data.days().items())[-371:]
-    total = sum(v for _, v in days[-365:])
+    days = list(data.days().items())
+    total = sum(v for _, v in days)  # GitHub の「in the last year」と同じく、カレンダーに出ている日を全部足す
     weeks = [days[start:start + 7] for start in range(0, len(days), 7)]  # カレンダーの 1 列 = 1 週
 
     def draw(theme):

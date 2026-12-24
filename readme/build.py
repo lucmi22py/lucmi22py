@@ -86,22 +86,26 @@ class Stop(Exception):
 API = 'https://api.github.com'
 
 
-def fetch_text(url, what=None):
+def fetch_text(url, what=None, *, private=False):
     """url の中身を文字列で返す。一時的な失敗（5xx・429・通信の切断）は 3 回まで間を空けて試す。
     what を渡すと、失敗のメッセージに url ではなく what を書く。Actions のログは公開されるので、
     非公開リポジトリの名前が入る url はこれで伏せる"""
     headers = {'User-Agent': 'profile-readme-build'}
-    if url.startswith(API):
+    if url.startswith(API + '/'):
         headers['Accept'] = 'application/vnd.github+json'
-        token = os.environ.get('PROFILE_TOKEN') or os.environ.get('GITHUB_TOKEN')
-        if token:
-            headers['Authorization'] = 'Bearer ' + token
+        token = os.environ.get('PROFILE_TOKEN' if private else 'GITHUB_TOKEN')
+    else:
+        token = None
     problem = ''
     for attempt in range(3):
         if attempt:
             time.sleep(5 * attempt)
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=30) as res:
+            request = urllib.request.Request(url, headers=headers)
+            if token:
+                # リダイレクト先には認証情報を引き継がない。
+                request.add_unredirected_header('Authorization', 'Bearer ' + token)
+            with urllib.request.urlopen(request, timeout=30) as res:
                 return res.read().decode('utf-8')
         except urllib.error.HTTPError as e:
             problem = f'HTTP {e.code}'
@@ -112,16 +116,16 @@ def fetch_text(url, what=None):
     raise Stop(f'{what or url} を取得できませんでした（{problem}）')
 
 
-def gh(path, what=None):
-    return json.loads(fetch_text(f'{API}/{path}', what))
+def gh(path, what=None, *, private=False):
+    return json.loads(fetch_text(f'{API}/{path}', what, private=private))
 
 
-def gh_all(path):
+def gh_all(path, *, private=False):
     """一覧の API を、最後のページまで読む"""
     joint = '&' if '?' in path else '?'
     found, page = [], 1
     while True:
-        batch = gh(f'{path}{joint}per_page=100&page={page}')
+        batch = gh(f'{path}{joint}per_page=100&page={page}', private=private)
         found.extend(batch)
         if len(batch) < 100:
             return found
@@ -193,9 +197,9 @@ class Data:
         if private:
             if not os.environ.get('PROFILE_TOKEN'):
                 raise Stop('非公開リポジトリを数えるには PROFILE_TOKEN が要ります')
-            if gh('user')['login'].lower() != USER.lower():
+            if gh('user', private=True)['login'].lower() != USER.lower():
                 raise Stop('PROFILE_TOKEN が profile.json の user のものではありません')
-            listed = gh_all('user/repos?affiliation=owner&visibility=all')
+            listed = gh_all('user/repos?affiliation=owner&visibility=all', private=True)
         else:
             listed = [r for r in gh_all(f'users/{USER}/repos?type=owner') if not r['private']]
         return [dict(name=r['name'], stars=r['stargazers_count'], private=r['private']) for r in listed if not r['fork']]
@@ -207,7 +211,7 @@ class Data:
             for i, r in enumerate(repos, 1):
                 # 非公開の名前は、失敗のメッセージにも出さない
                 what = f'{i} 件目のリポジトリ（非公開）の言語' if r['private'] else None
-                for lang, size in gh(f'repos/{USER}/{r["name"]}/languages', what).items():
+                for lang, size in gh(f'repos/{USER}/{r["name"]}/languages', what, private=r['private']).items():
                     total[lang] = total.get(lang, 0) + size
             return dict(repos=len(repos), bytes=total)
         return self._get('languages:private' if private else 'languages:public', fetch)

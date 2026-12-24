@@ -73,9 +73,15 @@ NOTICE.md                      ファイルごとのライセンスの範囲と�
 | 名前 | 要るとき | 中身 |
 |---|---|---|
 | `GITHUB_TOKEN` | いつも（Actions では自動で入る） | API の回数制限を緩めるためだけ |
-| `PROFILE_TOKEN` | `languages` で `"private": true` のとき | fine-grained token。Repository access は All repositories、権限は Metadata の Read-only だけ。リポジトリの Secrets に入れる |
+| `PROFILE_TOKEN` | `languages` で `"private": true` のとき | fine-grained token。権限は Metadata の Read-only だけ。有効期限を設け、集計対象だけを選択する。全件を集計するときは All repositories を選ぶ |
 
 `PROFILE_TOKEN` が無いのに `"private": true` にすると、何も変えずに止まります（前日の画像が残ります）。非公開リポジトリの名前は README にも保存するデータにも残らず、件数と言語ごとの量だけを使います。取得に失敗したときのメッセージでも、非公開リポジトリは「n 件目のリポジトリ（非公開）」と書き、名前を出しません（Actions のログは公開されるため）。
+
+### GitHub Actions の設定
+
+Environment `profile-build` を作り、Deployment branches and tags で Branch の `main` だけを許可します。非公開分を集計する場合は、ここに Environment secret として `PROFILE_TOKEN` を登録します。同名の Repository secret は残しません。本人確認、非公開分を含む一覧取得、非公開リポジトリの言語取得にだけこのトークンを使います。
+
+生成ジョブは読み取り専用です。公開ジョブは同じ実行の成果物（保存期間1日）を検査し、README と SVG の変更だけを main に push します。途中で main が進んだ場合は最新版で再実行してください。手動実行も main に限定しています。
 
 ## 使い方
 

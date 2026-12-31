@@ -2,7 +2,7 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/gen/hero-dark.svg"><img src="assets/gen/hero-light.svg" width="100%" alt="lucmi22py"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/gen/contributions-dark.svg"><img src="assets/gen/contributions-light.svg" width="100%" alt="Contributions in the last year: 1,182"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/gen/contributions-dark.svg"><img src="assets/gen/contributions-light.svg" width="100%" alt="Contributions in the last year: 1,184"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/gen/languages-dark.svg"><img src="assets/gen/languages-light.svg" width="100%" alt="Languages: Python 55.4%, TypeScript 17.9%, HTML 10.5%, JavaScript 5.5%, Go 2.5%, Swift 2.3%, Other 6.0%"></picture>
 
